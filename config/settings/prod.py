@@ -52,6 +52,12 @@ DATABASES = {
 # Archivos: nginx sirve /static/ y /media/; los privados los entrega nginx (X-Accel-Redirect)
 # sólo después de que Django controla los permisos.
 STATIC_ROOT = BASE_DIR / "staticfiles"
+# Cada estático con un código según su contenido: al actualizar, el navegador baja lo nuevo
+# (ver core/estaticos.py). Requiere collectstatic, que ya corre en cada actualización.
+STORAGES = {
+    "default": {"BACKEND": "django.core.files.storage.FileSystemStorage"},
+    "staticfiles": {"BACKEND": "core.estaticos.EstaticosConVersion"},
+}
 MEDIA_ROOT = BASE_DIR / "media"
 PRIVATE_MEDIA_ROOT = BASE_DIR / "privado"
 PRIVATE_X_ACCEL_PREFIX = _env("PRIVATE_X_ACCEL_PREFIX", defecto="/_privado/")
