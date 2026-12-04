@@ -7,6 +7,7 @@ app_name = "sitio_panel"
 
 urlpatterns = [
     path("", v.inicio, name="inicio"),
+    path("datos/", v.datos, name="datos"),
 
     path("novedades/", v.novedades, name="novedades"),
     path("novedades/nueva/", v.novedad_form, name="novedad_nueva"),

@@ -28,6 +28,7 @@ class Parte:
     icono: str
     lema: str                         # texto corto debajo del nombre (pie, pestañas en pantallas grandes)
     logo: str = ""                    # archivo estático; vacío = se muestra el nombre con el ícono
+    logo_oscuro: str = ""             # versión para el modo oscuro (opcional)
     favicon: str = ""                 # ícono de la pestaña del navegador (archivo estático)
     menu: tuple = field(default_factory=tuple)   # (título, nombre de URL[, parámetros "?a=b"])
     accion: tuple | None = None       # botón principal: (texto, nombre de URL, ícono, texto corto)
@@ -43,6 +44,7 @@ PARTES: dict[str, Parte] = {
         icono="bi-wrench-adjustable",
         lema="Mecánica de confianza",
         logo=settings.TALLER_MARCA_LOGO,
+        logo_oscuro=settings.TALLER_MARCA_LOGO_OSCURO,
         favicon=settings.TALLER_MARCA_FAVICON,
         menu=(
             ("Servicios", "sitio:servicios"),
@@ -102,6 +104,32 @@ _PREFIJOS = (
 )
 
 
+def activas(request=None) -> frozenset[str]:
+    """
+    Partes que se muestran (Datos del sitio: El Prepa y Campeonatos se pueden apagar; El Taller
+    siempre está). Con request se consulta una sola vez por pedido.
+    """
+    if request is not None and hasattr(request, "_partes_activas"):
+        return request._partes_activas
+    from django.db import DatabaseError
+
+    from core.models import Empresa
+
+    try:
+        emp = Empresa.objects.only("mostrar_prepa", "mostrar_campeonatos").first()
+    except DatabaseError:   # base sin migrar
+        emp = None
+    claves = {TALLER}
+    if emp is None or emp.mostrar_prepa:
+        claves.add(PREPA)
+    if emp is None or emp.mostrar_campeonatos:
+        claves.add(CAMPEONATOS)
+    claves = frozenset(claves)
+    if request is not None:
+        request._partes_activas = claves
+    return claves
+
+
 def parte_de_ruta(ruta: str) -> str:
     for prefijo, clave in _PREFIJOS:
         if ruta.startswith(prefijo):
@@ -120,7 +148,7 @@ def parte_de_request(request) -> str:
     ruta = getattr(request, "path", "") or "/"
     if ruta.startswith("/ingresar/"):
         pedida = request.GET.get("parte") or request.POST.get("parte") or ""
-        return pedida if pedida in PARTES else TALLER
+        return pedida if pedida in PARTES and pedida in activas(request) else TALLER
     return parte_de_ruta(ruta)
 
 
@@ -129,7 +157,9 @@ def marca_de(clave: str) -> dict:
     parte = PARTES[clave]
     logo = parte.logo or settings.TALLER_MARCA_LOGO
     favicon = parte.favicon or settings.TALLER_MARCA_FAVICON
-    return {"clave": clave, "nombre": parte.nombre, "logo": static(logo), "favicon": static(favicon)}
+    oscuro = parte.logo_oscuro if parte.logo else settings.TALLER_MARCA_LOGO_OSCURO
+    return {"clave": clave, "nombre": parte.nombre, "logo": static(logo),
+            "logo_oscuro": static(oscuro) if oscuro else "", "favicon": static(favicon)}
 
 
 def _url(nombre: str) -> str | None:
@@ -161,6 +191,7 @@ def contexto(request, clave: str) -> dict:
             "lema": p.lema,
             "icono": p.icono,
             "logo": static(p.logo) if p.logo else "",
+            "logo_oscuro": static(p.logo_oscuro) if p.logo_oscuro else "",
             "inicio": inicio,
             "menu": menu,
             "accion": accion,
@@ -169,5 +200,6 @@ def contexto(request, clave: str) -> dict:
             "activa": p.clave == clave,
         }
 
-    partes = [armar(p) for p in PARTES.values()]
+    prendidas = activas(request)
+    partes = [armar(p) for p in PARTES.values() if p.clave in prendidas or p.clave == clave]
     return {"parte": next(p for p in partes if p["activa"]), "partes": partes}

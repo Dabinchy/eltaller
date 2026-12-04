@@ -1,0 +1,57 @@
+{% extends "panel/sitio/_base.html" %}
+{% comment %}Datos del taller que se ven en la web y partes del sitio que se muestran.
+Contexto: form (DatosSitioForm), con_partes (puede prender o apagar partes).{% endcomment %}
+
+{% block content %}
+<div class="container-fluid py-3" style="max-width:1120px">
+  <a class="small text-decoration-none" href="{% url 'sitio_panel:inicio' %}"><i class="bi bi-arrow-left" aria-hidden="true"></i> Sitio web</a>
+  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mt-1 mb-1">
+    <h1 class="h4 mb-0">Datos del sitio</h1>
+    <div class="d-flex flex-wrap gap-2">
+      <a class="btn btn-sm btn-outline-secondary" href="{% url 'sitio:contacto' %}" target="_blank" rel="noopener"><i class="bi bi-box-arrow-up-right me-1" aria-hidden="true"></i>Ver Contacto</a>
+      <a class="btn btn-sm btn-outline-secondary" href="{% url 'sitio:inicio' %}" target="_blank" rel="noopener"><i class="bi bi-box-arrow-up-right me-1" aria-hidden="true"></i>Ver el sitio</a>
+    </div>
+  </div>
+  <p class="text-body-secondary small">Lo que se ve en el pie de cada página, en Contacto y en el botón de WhatsApp. Lo que dejes vacío no aparece.</p>
+
+  <form method="post" novalidate>
+    {% csrf_token %}
+    {% if form.non_field_errors %}
+      <div class="alert alert-danger py-2">{% for e in form.non_field_errors %}<div>{{ e }}</div>{% endfor %}</div>
+    {% endif %}
+    <div class="row g-3">
+      {% for g in form.grupos %}
+        {% if g.partes %}
+          <div class="col-12">
+            <div class="card ps-partes"><div class="card-body">
+              <h2 class="h6 mb-1"><i class="bi {{ g.icono }} me-1" aria-hidden="true"></i>{{ g.titulo }}</h2>
+              <p class="small text-body-secondary mb-3">El Taller se muestra siempre. Apagar una parte no borra nada: sus páginas dejan de verse (y salen de los menús) hasta que la vuelvas a prender. Desde acá podés seguir cargando su contenido.</p>
+              <div class="row g-3">
+                {% for campo in g.campos %}
+                  <div class="col-12 col-md-6">
+                    <div class="ps-parte-switch" data-parte="{% if campo.name == 'mostrar_prepa' %}prepa{% else %}campeonatos{% endif %}">
+                      {% include "panel/sitio/_campo.html" %}
+                    </div>
+                  </div>
+                {% endfor %}
+              </div>
+            </div></div>
+          </div>
+        {% else %}
+          <div class="col-12 col-lg-6">
+            <div class="card h-100"><div class="card-body">
+              <h2 class="h6 mb-3"><i class="bi {{ g.icono }} me-1" aria-hidden="true"></i>{{ g.titulo }}</h2>
+              {% for campo in g.campos %}{% include "panel/sitio/_campo.html" %}{% endfor %}
+            </div></div>
+          </div>
+        {% endif %}
+      {% endfor %}
+    </div>
+
+    <div class="ps-barra-guardar">
+      <button class="btn btn-primary" type="submit"><i class="bi bi-check-lg me-1" aria-hidden="true"></i>Guardar</button>
+      <a class="btn btn-outline-secondary" href="{% url 'sitio_panel:inicio' %}">Cancelar</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

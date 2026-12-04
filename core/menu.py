@@ -90,6 +90,8 @@ MENU_PANEL = [
     Seccion("Sitio web", "bi-globe2", [
         Item("Resumen del sitio", "sitio_panel:inicio", "bi-speedometer", "Qué hay publicado y qué falta",
              puede=_perm("sitio.view_publicacion", "sitio.view_trabajo", "sitio.view_servicio")),
+        Item("Datos del sitio", "sitio_panel:datos", "bi-sliders", "Contacto, horarios, redes y partes",
+             puede=_perm("sitio.change_portada", "core.change_empresa")),
         Item("Consultas del sitio", "sitio_panel:consultas", "bi-chat-left-text",
              "Presupuestos y mensajes de la web", puede=_perm("sitio.view_consulta")),
         Item("Novedades", "sitio_panel:novedades", "bi-newspaper", "Noticias de las tres partes",
@@ -112,9 +114,9 @@ MENU_PANEL = [
 
 
 def _menu_portal(user) -> list[Seccion]:
-    from portal.servicios import estado_de_cuenta
+    from portal.servicios import estado_en_portal
 
-    estado = estado_de_cuenta(user)
+    estado = estado_en_portal(user)   # sin pilotos ni moderación si Campeonatos está apagado
     secciones = [
         Seccion("Mi cuenta", "bi-person", [
             Item("Mi perfil", "portal:perfil", "bi-person-badge", "Biografía, foto y palmarés",

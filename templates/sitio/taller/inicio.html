@@ -120,9 +120,11 @@
 
 {% include "sitio/_novedades_seccion.html" with clave="taller" %}
 
-{# Las otras partes #}
+{# Las otras partes (sólo las prendidas en Datos del sitio) #}
+{% if "prepa" in partes_activas or "campeonatos" in partes_activas %}
 <section class="sitio-seccion">
   <div class="container d-grid gap-3">
+    {% if "prepa" in partes_activas %}
     <a class="sitio-banda" data-parte="prepa" href="{% url 'sitio:prepa' %}">
       <div>
         <strong>¿Competís, querés personalizar tu auto o tenés un clásico?</strong>
@@ -130,6 +132,8 @@
       </div>
       <i class="bi bi-arrow-right" aria-hidden="true"></i>
     </a>
+    {% endif %}
+    {% if "campeonatos" in partes_activas %}
     <a class="sitio-banda" data-parte="campeonatos" href="{% url 'sitio:campeonatos' %}">
       <div>
         <strong>Campeonatos</strong>
@@ -137,8 +141,10 @@
       </div>
       <i class="bi bi-arrow-right" aria-hidden="true"></i>
     </a>
+    {% endif %}
   </div>
 </section>
+{% endif %}
 
 {# Contacto rápido #}
 {% if empresa.whatsapp or empresa.direccion or empresa.telefono %}

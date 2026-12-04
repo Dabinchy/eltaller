@@ -84,6 +84,11 @@ class EmpresaAdmin(admin.ModelAdmin):
         ("Redes y mapa (se muestran en el sitio)", {
             "fields": ("instagram", "facebook", "youtube", "mapa_url"),
         }),
+        ("Partes del sitio", {
+            "description": "El Taller se muestra siempre. Apagar una parte no borra nada: deja de verse "
+                           "hasta que se vuelva a prender.",
+            "fields": ("mostrar_prepa", "mostrar_campeonatos"),
+        }),
         ("Dirección", {
             "fields": ("direccion", "localidad", "provincia", "codigo_postal", "pais"),
         }),

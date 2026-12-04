@@ -25,10 +25,14 @@ from django.utils.http import url_has_allowed_host_and_scheme
 from django.views.decorators.http import require_POST
 
 from core.acceso import solo_personal
+from core.models import Empresa
+from sitio import partes as partes_sitio
 from sitio.models import Consulta, FotoTrabajo, Parte, Portada, Publicacion, Servicio, Testimonio, Trabajo
+from sitio.templatetags.sitio_tags import numero_whatsapp
 
 from .forms_sitio import (
     ConsultaNotasForm,
+    DatosSitioForm,
     FotoForm,
     PortadaForm,
     PublicacionForm,
@@ -93,14 +97,8 @@ def _siguiente_orden(qs) -> int:
 
 def _whatsapp(numero: str) -> str:
     """Link de WhatsApp para el teléfono que dejó el visitante (si no tiene código de país, asume Argentina)."""
-    digitos = re.sub(r"\D", "", numero or "")
-    if not digitos:
-        return ""
-    if not digitos.startswith("54"):
-        digitos = digitos.lstrip("0")
-        if len(digitos) == 10:
-            digitos = "549" + digitos
-    return f"https://wa.me/{digitos}"
+    digitos = numero_whatsapp(numero)
+    return f"https://wa.me/{digitos}" if digitos else ""
 
 
 # ===========================
@@ -259,10 +257,13 @@ def inicio(request):
             "valor": cargadas, "detalle": f"de {len(Parte.choices)} personalizadas",
         })
 
+    prendidas = partes_sitio.activas(request)
     return render(request, "panel/sitio/inicio.html", {
         "titulo": "Sitio web", "tarjetas": tarjetas,
         "puede_crear_novedad": _puede(user, "sitio.add_publicacion"),
         "puede_crear_trabajo": _puede(user, "sitio.add_trabajo"),
+        "puede_datos": _puede(user, "sitio.change_portada") or _puede(user, "core.change_empresa"),
+        "apagadas": [nombre for valor, nombre in Parte.choices if valor not in prendidas],
     })
 
 
@@ -520,7 +521,8 @@ def portadas(request):
     user = request.user
     _exigir(user, "sitio.view_portada")
     cargadas = {p.parte: p for p in Portada.objects.all()}
-    filas = [{"parte": valor, "nombre": nombre, "portada": cargadas.get(valor),
+    prendidas = partes_sitio.activas(request)
+    filas = [{"parte": valor, "nombre": nombre, "portada": cargadas.get(valor), "apagada": valor not in prendidas,
               "url_web": reverse({"taller": "sitio:inicio", "prepa": "sitio:prepa",
                                   "campeonatos": "sitio:campeonatos"}[valor])}
              for valor, nombre in Parte.choices]
@@ -546,6 +548,27 @@ def portada_form(request, parte: str):
                         "Sin foto, se muestra el logo."},
     )
     return redirect(_volver(request, volver)) if guardado else respuesta
+
+
+# ===========================
+# Datos del sitio (contacto, horarios, redes y partes que se muestran)
+# ===========================
+
+@solo_personal
+def datos(request):
+    user = request.user
+    con_partes = _puede(user, "core.change_empresa")   # prender o apagar partes: gerencia
+    if not (con_partes or _puede(user, "sitio.change_portada")):
+        raise PermissionDenied
+    empresa = Empresa.actual()
+    form = DatosSitioForm(request.POST or None, instance=empresa, con_partes=con_partes)
+    if request.method == "POST" and form.is_valid():
+        form.save()
+        messages.success(request, "Datos del sitio guardados. Ya se ven en la web.")
+        return redirect("sitio_panel:datos")
+    return render(request, "panel/sitio/datos.html", {
+        "titulo": "Datos del sitio", "form": form, "con_partes": con_partes,
+    })
 
 
 # ===========================

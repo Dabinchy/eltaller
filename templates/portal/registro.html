@@ -15,7 +15,11 @@
   <div class="cc-auth-card registro" role="region" aria-label="Crear cuenta">
     <div class="cc-auth-head">
       <h1 class="cc-auth-title">Crear cuenta</h1>
-      <p class="cc-auth-sub">Para pilotos y clientes del taller. Tu cuenta queda en revisión hasta que tu asociación o el taller la aprueben.</p>
+      {% if form.con_pilotos %}
+        <p class="cc-auth-sub">Para pilotos y clientes del taller. Tu cuenta queda en revisión hasta que tu asociación o el taller la aprueben.</p>
+      {% else %}
+        <p class="cc-auth-sub">Para clientes del taller: seguí tus vehículos, presupuestos y turnos. Tu cuenta queda en revisión hasta que el taller la apruebe.</p>
+      {% endif %}
     </div>
 
     <form method="post" novalidate>
@@ -38,6 +42,15 @@
         </div>
       </fieldset>
 
+      {% if not form.con_pilotos %}
+      <fieldset class="mb-3">
+        <legend class="h6">Cliente del taller</legend>
+        <label class="form-label" for="{{ form.nota_cliente.id_for_label }}">{{ form.nota_cliente.label }}</label>
+        {% render_field form.nota_cliente class="form-control" %}
+        {% for e in form.nota_cliente.errors %}<div class="invalid-feedback d-block">{{ e }}</div>{% endfor %}
+        <div class="form-text">{{ form.nota_cliente.help_text }}</div>
+      </fieldset>
+      {% else %}
       <fieldset class="mb-3">
         <legend class="h6">¿Qué sos?</legend>
         <div class="form-check mb-2">
@@ -64,6 +77,7 @@
           <div class="form-text">{{ form.nota_cliente.help_text }}</div>
         </div>
       </fieldset>
+      {% endif %}
 
       <div class="campo-trampa" aria-hidden="true">
         <label for="{{ form.web.id_for_label }}">No completar</label>{{ form.web }}

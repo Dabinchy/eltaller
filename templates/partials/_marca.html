@@ -1,3 +1,11 @@
-{# Logo de la marca del área (El Taller / El Prepa). Los logos son anchos: se limita el alto. #}
+{% comment %}Logo de la marca del área (El Taller / El Prepa). Se limita el alto y el ancho.
+Si hay versión para el modo oscuro, van las dos y el CSS muestra la del tema (comun.css).{% endcomment %}
+{% if marca.logo_oscuro %}
+<span class="logo-tema-claro"><img src="{{ marca.logo }}" alt="{{ marca.nombre }}" class="cc-marca-logo cc-logo-placa"
+     style="height:{{ alto|default:28 }}px;width:auto;max-width:{{ ancho|default:160 }}px;object-fit:contain"></span>
+<span class="logo-tema-oscuro"><img src="{{ marca.logo_oscuro }}" alt="{{ marca.nombre }}" class="cc-marca-logo cc-logo-placa"
+     style="height:{{ alto|default:28 }}px;width:auto;max-width:{{ ancho|default:160 }}px;object-fit:contain"></span>
+{% else %}
 <img src="{{ marca.logo }}" alt="{{ marca.nombre }}" class="cc-marca-logo cc-logo-placa"
      style="height:{{ alto|default:28 }}px;width:auto;max-width:{{ ancho|default:160 }}px;object-fit:contain">
+{% endif %}

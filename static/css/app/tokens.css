@@ -27,9 +27,9 @@
   --cc-ease: cubic-bezier(.2, .8, .2, 1);
 
   /* ---------- Marcas ---------- */
-  --marca-taller: #2F6BFF;
-  --marca-taller-rgb: 47, 107, 255;
-  --marca-taller-tinta: #6E9BFF;
+  --marca-taller: #1676B8;             /* azul del logo (#06639B), un poco más claro para fondo oscuro */
+  --marca-taller-rgb: 22, 118, 184;
+  --marca-taller-tinta: #5AAEE6;
   --marca-prepa: #E3171B;
   --marca-prepa-rgb: 227, 23, 27;
   --marca-prepa-tinta: #FF5A5D;
@@ -97,9 +97,9 @@
   --cc-shadow-1: 0 10px 26px rgba(11, 18, 32, .10);
   --cc-shadow-2: 0 18px 52px rgba(11, 18, 32, .14);
 
-  --marca-taller: #2457E6;
-  --marca-taller-rgb: 36, 87, 230;
-  --marca-taller-tinta: #1D47BD;
+  --marca-taller: #06639B;
+  --marca-taller-rgb: 6, 99, 155;
+  --marca-taller-tinta: #05527F;
   --marca-prepa: #D3141A;
   --marca-prepa-rgb: 211, 20, 26;
   --marca-prepa-tinta: #B01117;

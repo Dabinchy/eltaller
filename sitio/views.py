@@ -27,7 +27,7 @@ from django.utils import timezone
 from campeonatos.models import Campeonato
 from campeonatos.tabla import tabla_posiciones
 
-from . import consultas as q
+from . import consultas as q, partes
 from .context_processors import puede_editar_sitio
 from .forms import ConsultaForm
 from .models import Consulta, FotoTrabajo, Parte, Portada, Publicacion, Servicio, Testimonio, Trabajo
@@ -225,15 +225,16 @@ def prepa_consulta(request):
 
 def publicaciones(request):
     parte = request.GET.get("parte") or ""
-    qs = Publicacion.objects.publicadas().select_related("asociacion")
+    prendidas = partes.activas(request)
+    qs = Publicacion.objects.publicadas().filter(parte__in=prendidas).select_related("asociacion")
     asociacion = None
     if request.GET.get("asociacion"):
         asociacion = q.asociaciones_visibles().filter(slug=request.GET["asociacion"]).first()
-        if asociacion is None:
+        if asociacion is None or Parte.CAMPEONATOS not in prendidas:
             raise Http404()
         qs = qs.filter(asociacion=asociacion)
         parte = Parte.CAMPEONATOS
-    if parte in Parte.values:
+    if parte in prendidas:
         qs = qs.filter(parte=parte)
         request.parte_sitio = parte   # el encabezado de esa parte
     else:
@@ -241,7 +242,8 @@ def publicaciones(request):
     return render(request, "sitio/novedades.html", {
         "titulo": f"Novedades de {asociacion.nombre}" if asociacion else "Novedades",
         "pagina": Paginator(qs, 9).get_page(request.GET.get("pagina")),
-        "filtro": parte, "filtros": [("", "Todas")] + list(Parte.choices), "asociacion": asociacion,
+        "filtro": parte, "asociacion": asociacion,
+        "filtros": [("", "Todas")] + [(v, n) for v, n in Parte.choices if v in prendidas] if len(prendidas) > 1 else [],
         "editar": _editar(request, "sitio_panel:novedades", texto="Cargar o editar novedades"),
     })
 
@@ -261,6 +263,8 @@ def publicacion(request, slug: str):
     elif pub.fecha > ahora:
         borrador = f"Programada: se ve en la web desde el {timezone.localtime(pub.fecha):%d/%m/%Y a las %H:%M}."
     if borrador and not (_puede_ver_borrador(request, "sitio.view_publicacion") or _modera_la_novedad(request, pub)):
+        raise Http404()
+    if pub.parte not in partes.activas(request):
         raise Http404()
     request.parte_sitio = pub.parte
     asociacion_visible = pub.asociacion if pub.asociacion_id and q.asociaciones_visibles().filter(pk=pub.asociacion_id).exists() else None

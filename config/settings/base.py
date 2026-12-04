@@ -52,6 +52,7 @@ MIDDLEWARE = [
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
     "django.contrib.auth.middleware.AuthenticationMiddleware",
+    "sitio.middleware.PartesApagadasMiddleware",   # El Prepa / Campeonatos apagados: 404
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
 ]
@@ -108,10 +109,11 @@ LOGIN_REDIRECT_URL = "redireccion"
 LOGOUT_REDIRECT_URL = "sitio:inicio"
 
 # Marcas (se pueden cambiar sin tocar templates). Siempre se usan éstas, aunque Empresa tenga logo.
-# Logos transparentes (El Taller en PNG, El Prepa en SVG). Los JPG originales quedan en
+# Logos en SVG transparente (El Taller tiene una versión para el modo oscuro). Los JPG originales quedan en
 # img/brand/ como respaldo.
 TALLER_MARCA_NOMBRE = "El Taller"
-TALLER_MARCA_LOGO = "img/brand/el-taller.png"
+TALLER_MARCA_LOGO = "img/brand/el-taller.svg"
+TALLER_MARCA_LOGO_OSCURO = "img/brand/el-taller-oscuro.svg"   # texto en blanco para el modo oscuro
 TALLER_MARCA_FAVICON = "img/brand/icono-taller.svg"
 PORTAL_MARCA_NOMBRE = "El Prepa"
 PORTAL_MARCA_LOGO = "img/brand/el-prepa.svg"

@@ -12,12 +12,13 @@
         <div class="card h-100"><div class="card-body d-flex flex-column">
           <div class="d-flex justify-content-between align-items-center mb-2">
             {% parte_chip f.parte %}
-            {% if f.portada %}<span class="small text-body-secondary">Actualizada {{ f.portada.actualizada|date:"d/m/Y" }}</span>
+            {% if f.apagada %}<span class="cc-chip cc-chip--off"><i class="bi bi-eye-slash me-1" aria-hidden="true"></i>Apagada</span>
+            {% elif f.portada %}<span class="small text-body-secondary">Actualizada {{ f.portada.actualizada|date:"d/m/Y" }}</span>
             {% else %}<span class="cc-chip cc-chip--off">Por defecto</span>{% endif %}
           </div>
           <div class="ps-portada-vista mb-3">
             {% if f.portada.imagen %}<img src="{{ f.portada.imagen.url }}" alt="Foto de fondo de {{ f.nombre }}">
-            {% elif f.parte == "taller" %}<img class="ps-logo" src="{% static 'img/brand/el-taller.png' %}" alt="">
+            {% elif f.parte == "taller" %}<span class="logo-tema-claro"><img class="ps-logo" src="{% static 'img/brand/el-taller.svg' %}" alt=""></span><span class="logo-tema-oscuro"><img class="ps-logo" src="{% static 'img/brand/el-taller-oscuro.svg' %}" alt=""></span>
             {% elif f.parte == "prepa" %}<img class="ps-logo" src="{% static 'img/brand/el-prepa.svg' %}" alt="">
             {% else %}<img class="ps-logo" src="{% static 'img/brand/campeonatos.svg' %}" alt="">{% endif %}
           </div>
@@ -30,7 +31,7 @@
           {% endif %}
           <div class="d-flex gap-2 mt-auto pt-2">
             {% if puede_editar %}<a class="btn btn-sm btn-primary" href="{% url 'sitio_panel:portada' f.parte %}"><i class="bi bi-pencil me-1" aria-hidden="true"></i>{% if f.portada %}Editar{% else %}Personalizar{% endif %}</a>{% endif %}
-            <a class="btn btn-sm btn-outline-secondary" href="{{ f.url_web }}" target="_blank" rel="noopener"><i class="bi bi-box-arrow-up-right me-1" aria-hidden="true"></i>Ver</a>
+            {% if not f.apagada %}<a class="btn btn-sm btn-outline-secondary" href="{{ f.url_web }}" target="_blank" rel="noopener"><i class="bi bi-box-arrow-up-right me-1" aria-hidden="true"></i>Ver</a>{% endif %}
           </div>
         </div></div>
       </div>

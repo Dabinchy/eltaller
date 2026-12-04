@@ -1,9 +1,12 @@
 """
 Parte del sitio público (El Taller, El Prepa o Campeonatos) para el encabezado, el pie y la
-pantalla de ingreso. Fuera del sitio público (panel, portal, admin) no agrega nada.
+pantalla de ingreso. Fuera del sitio público (panel, portal, admin) sólo agrega partes_activas.
 
 personal_sitio: True si quien navega es personal que puede editar el contenido (ve la barra
 "Editar esta página" y los lápices en las tarjetas).
+
+partes_activas (en todas las áreas): las partes prendidas en "Datos del sitio", para esconder
+lo que lleva a una parte apagada: {% if "campeonatos" in partes_activas %}.
 """
 from __future__ import annotations
 
@@ -25,8 +28,9 @@ def puede_editar_sitio(user) -> bool:
 
 def sitio(request):
     ruta = getattr(request, "path", "") or "/"
+    activas = SimpleLazyObject(lambda: partes.activas(request))
     if ruta.startswith(_AREAS_PRIVADAS):
-        return {}
+        return {"partes_activas": activas}
 
     cache: dict = {}
 
@@ -39,4 +43,5 @@ def sitio(request):
         "parte": SimpleLazyObject(lambda: _datos()["parte"]),
         "partes": SimpleLazyObject(lambda: _datos()["partes"]),
         "personal_sitio": puede_editar_sitio(getattr(request, "user", None)),
+        "partes_activas": activas,
     }

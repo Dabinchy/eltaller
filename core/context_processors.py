@@ -54,6 +54,7 @@ def empresa(request):
             "clave": "taller",
             "nombre": settings.TALLER_MARCA_NOMBRE,
             "logo": static(settings.TALLER_MARCA_LOGO),
+            "logo_oscuro": static(settings.TALLER_MARCA_LOGO_OSCURO),
             "favicon": static(settings.TALLER_MARCA_FAVICON),
         }
 

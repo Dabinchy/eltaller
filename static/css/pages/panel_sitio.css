@@ -124,3 +124,15 @@ a.ps-titulo:hover{ color: var(--cc-mod-tinta); }
 .ps-contacto .btn{ min-width: 120px; }
 .ps-tabs .nav-link{ font-weight: 700; }
 .ps-tabs .badge{ font-weight: 800; }
+
+/* Datos del sitio: interruptores de las partes (con el color de cada una) */
+.ps-parte-switch{
+  height: 100%;
+  padding: 12px 14px 2px;
+  border: 1px solid var(--cc-border);
+  border-left: 4px solid var(--marca-prepa);
+  border-radius: 12px;
+  background: var(--cc-surface-2);
+}
+.ps-parte-switch[data-parte="campeonatos"]{ border-left-color: var(--marca-campeonatos); }
+.ps-parte-switch .form-check-label{ font-weight: 600; }

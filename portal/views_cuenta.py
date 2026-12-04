@@ -28,7 +28,9 @@ def _ip(request) -> str:
 def registro(request):
     if request.user.is_authenticated:
         return redirect("redireccion")
-    form = RegistroForm(request.POST or None)
+    from sitio import partes
+
+    form = RegistroForm(request.POST or None, con_pilotos=partes.CAMPEONATOS in partes.activas(request))
     clave_ip = f"registro-ip:{_ip(request)}"
     if request.method == "POST":
         if (cache.get(clave_ip) or 0) >= settings.PORTAL_REGISTROS_POR_IP_HORA:

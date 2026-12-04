@@ -11,6 +11,7 @@ from django import forms
 from django.core.validators import FileExtensionValidator
 
 from core import imagenes
+from core.models import Empresa
 from sitio.models import Consulta, FotoTrabajo, Parte, Portada, Publicacion, Servicio, Testimonio, Trabajo
 
 _FORMATO_FECHA_HORA = "%Y-%m-%dT%H:%M"
@@ -159,6 +160,74 @@ class PortadaForm(_ConFotos):
         model = Portada
         fields = ("titulo", "subtitulo", "imagen", "video_url")
         widgets = {"subtitulo": forms.Textarea(attrs={"rows": 3})}
+
+
+# ---------------- Datos del sitio (Empresa) ----------------
+
+class DatosSitioForm(forms.ModelForm):
+    """
+    Los datos del taller que se ven en la web (pie, Contacto, botón de WhatsApp, portada) y las
+    partes que se muestran. Las partes sólo las cambia quien puede editar la empresa (gerencia).
+    """
+
+    GRUPOS = (
+        ("Partes del sitio", "bi-toggles", ("mostrar_prepa", "mostrar_campeonatos")),
+        ("Presentación", "bi-card-text", ("nombre", "descripcion_web")),
+        ("Contacto", "bi-telephone", ("whatsapp", "telefono", "email_contacto", "horarios")),
+        ("Dirección", "bi-geo-alt", ("direccion", "localidad", "provincia", "codigo_postal", "mapa_url")),
+        ("Redes", "bi-share", ("instagram", "facebook", "youtube")),
+    )
+    CAMPOS_PARTES = ("mostrar_prepa", "mostrar_campeonatos")
+
+    class Meta:
+        model = Empresa
+        fields = ("nombre", "descripcion_web", "whatsapp", "telefono", "email_contacto", "horarios",
+                  "direccion", "localidad", "provincia", "codigo_postal", "mapa_url",
+                  "instagram", "facebook", "youtube", "mostrar_prepa", "mostrar_campeonatos")
+        labels = {
+            "nombre": "Nombre del taller",
+            "descripcion_web": "Presentación",
+            "whatsapp": "WhatsApp",
+            "telefono": "Teléfono",
+            "email_contacto": "Email",
+            "direccion": "Dirección",
+            "codigo_postal": "Código postal",
+            "mapa_url": "Link de Google Maps",
+            "instagram": "Instagram",
+            "facebook": "Facebook",
+            "youtube": "YouTube",
+        }
+        help_texts = {
+            "nombre": "Se ve al pie de cada página y en los comprobantes.",
+            "descripcion_web": "Frase de la portada de El Taller (si la portada no tiene una propia) y lo que "
+                               "muestra Google debajo del nombre.",
+            "whatsapp": "Ej.: 11 2345-6789. Con número, aparece el botón de WhatsApp en la web.",
+            "horarios": "Uno por renglón. Ej.: «Lunes a viernes de 8 a 18».",
+            "mapa_url": "En Google Maps: Compartir → Copiar vínculo. Aparece «Cómo llegar» en Contacto.",
+            "instagram": "Tu usuario (@eltaller) o el link al perfil.",
+        }
+        widgets = {
+            "descripcion_web": forms.Textarea(attrs={"rows": 4}),
+            "horarios": forms.Textarea(attrs={"rows": 4, "placeholder": "Lunes a viernes de 8 a 18\nSábados de 9 a 13"}),
+            "telefono": forms.TextInput(attrs={"inputmode": "tel"}),
+            "whatsapp": forms.TextInput(attrs={"inputmode": "tel"}),
+        }
+
+    def __init__(self, *args, con_partes: bool, **kwargs):
+        super().__init__(*args, **kwargs)
+        if not con_partes:
+            for campo in self.CAMPOS_PARTES:
+                del self.fields[campo]
+
+    def grupos(self) -> list[dict]:
+        """Los campos en tarjetas (sólo los grupos que tienen algún campo)."""
+        out = []
+        for titulo, icono, campos in self.GRUPOS:
+            presentes = [self[c] for c in campos if c in self.fields]
+            if presentes:
+                out.append({"titulo": titulo, "icono": icono, "campos": presentes,
+                            "partes": campos == self.CAMPOS_PARTES})
+        return out
 
 
 # ---------------- Galería de un trabajo ----------------

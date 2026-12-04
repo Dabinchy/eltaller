@@ -19,8 +19,8 @@ llave = f'''<g transform="translate(32 32) rotate(40) scale(.86) translate(-32 -
       <path d="{boca}"/><path d="{mango_sup}"/><path d="{mango_inf}"/><path d="{ojo}"/>
     </g>
     <g fill-rule="evenodd">
-      <path fill="#F5050B" d="{boca}"/><path fill="#F5050B" d="{mango_sup}"/>
-      <path fill="#0040CC" d="{mango_inf}"/><path fill="#0040CC" d="{ojo}"/>
+      <path fill="#A54441" d="{boca}"/><path fill="#A54441" d="{mango_sup}"/>
+      <path fill="#06639B" d="{mango_inf}"/><path fill="#06639B" d="{ojo}"/>
     </g>
   </g>'''
 taller = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">

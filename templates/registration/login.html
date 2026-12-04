@@ -10,7 +10,12 @@
   <div class="cc-auth-card" role="region" aria-label="Ingreso">
     <div class="cc-auth-head">
       <a href="{{ parte.inicio }}" aria-label="Volver a {{ parte.nombre }}">
-        {% if parte.logo %}
+        {% if parte.logo and parte.logo_oscuro %}
+          <span class="logo-tema-claro"><img src="{{ parte.logo }}" alt="{{ parte.nombre }}" class="cc-logo-placa"
+               style="height:120px;width:auto;max-width:100%;object-fit:contain"></span>
+          <span class="logo-tema-oscuro"><img src="{{ parte.logo_oscuro }}" alt="{{ parte.nombre }}" class="cc-logo-placa"
+               style="height:120px;width:auto;max-width:100%;object-fit:contain"></span>
+        {% elif parte.logo %}
           <img src="{{ parte.logo }}" alt="{{ parte.nombre }}" class="cc-logo-placa"
                style="height:{% if parte.clave == 'taller' %}120px;width:auto{% else %}auto;width:300px{% endif %};max-width:100%;object-fit:contain">
         {% else %}
@@ -23,7 +28,7 @@
         <p class="cc-auth-sub">{{ parte.ingreso_ayuda }}</p>
       {% else %}
         <h1 class="cc-auth-title mt-2">Ingresar</h1>
-        <p class="cc-auth-sub">Personal del taller, pilotos y clientes: ingresá con tu usuario.</p>
+        <p class="cc-auth-sub">{% if "campeonatos" in partes_activas %}Personal del taller, pilotos y clientes{% else %}Personal y clientes del taller{% endif %}: ingresá con tu usuario.</p>
       {% endif %}
     </div>
 
@@ -76,7 +81,7 @@
     {% url 'portal:registro' as url_registro %}
     {% if url_registro %}
       <p class="cc-auth-help mt-3 text-center">
-        ¿Sos piloto o cliente y no tenés cuenta? <a href="{{ url_registro }}">Registrate</a>
+        ¿Sos {% if "campeonatos" in partes_activas %}piloto o {% endif %}cliente y no tenés cuenta? <a href="{{ url_registro }}">Registrate</a>
       </p>
     {% endif %}
     <p class="cc-auth-help text-center mb-0">

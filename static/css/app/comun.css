@@ -16,14 +16,23 @@
 }
 .cc-skip:focus { transform: translateY(0); }
 
-/* Placa detrás de los logos. Los logos actuales son transparentes (con borde blanco y negro tipo
-   calco), así que no hace falta placa. Si algún día se usa un logo con fondo, poner su color en
+/* Placa detrás de los logos. Los logos actuales son transparentes, así que no hace falta placa. Si algún día se usa un logo con fondo, poner su color en
    --marca-logo-fondo (app/tokens.css) y descomentar el padding. */
 .cc-logo-placa {
   background: var(--marca-logo-fondo);
   border-radius: 10px;
   /* padding: 4px 8px; */
 }
+
+/* Logos con una versión para cada tema (El Taller: letras negras o blancas). Van las dos <img>,
+   cada una dentro de un <span>, y se ve la del tema más cercano: las variables se heredan del
+   ancestro con data-bs-theme más próximo (así un pie siempre oscuro muestra la versión oscura
+   aunque la página esté en modo claro). "contents" hace que el <span> no cambie el diseño. */
+:root,
+[data-bs-theme="light"] { --cc-logo-claro: contents; --cc-logo-oscuro: none; }
+[data-bs-theme="dark"] { --cc-logo-claro: none; --cc-logo-oscuro: contents; }
+.logo-tema-claro { display: var(--cc-logo-claro); }
+.logo-tema-oscuro { display: var(--cc-logo-oscuro); }
 
 /* Botón de tema en las pantallas sin menú (ingreso, registro, errores) */
 .cc-tema-flotante {

@@ -1,22 +1,32 @@
 {% extends "layouts/base_sitio.html" %}
 {# Novedades de las tres partes. Con ?parte= se ven las de esa parte (con su encabezado). #}
 
-{% block description %}Novedades de {% if filtro %}{{ parte.nombre }}{% else %}El Taller, El Prepa y Campeonatos{% endif %}.{% endblock %}
+{% block description %}Novedades de {% if filtro or not filtros %}{{ parte.nombre }}{% else %}{% for p in partes %}{{ p.nombre }}{% if not forloop.last %}{% if forloop.revcounter == 2 %} y {% else %}, {% endif %}{% endif %}{% endfor %}{% endif %}.{% endblock %}
 
 {% block content %}
 {% if asociacion %}
   {% include "sitio/_cabecera.html" with texto="Novedades de la asociación: fechas, resultados y cambios en las tablas." %}
 {% else %}
-  {% include "sitio/_cabecera.html" with texto="Lo último del taller, de los proyectos y de los campeonatos." %}
+  {% if "prepa" in partes_activas and "campeonatos" in partes_activas %}
+    {% include "sitio/_cabecera.html" with texto="Lo último del taller, de los proyectos y de los campeonatos." %}
+  {% elif "prepa" in partes_activas %}
+    {% include "sitio/_cabecera.html" with texto="Lo último del taller y de los proyectos." %}
+  {% elif "campeonatos" in partes_activas %}
+    {% include "sitio/_cabecera.html" with texto="Lo último del taller y de los campeonatos." %}
+  {% else %}
+    {% include "sitio/_cabecera.html" with texto="Lo último del taller." %}
+  {% endif %}
 {% endif %}
 
 <section class="sitio-seccion">
   <div class="container">
-    <nav class="sitio-pills mb-4" aria-label="Novedades de">
-      {% for valor, nombre in filtros %}
-        <a class="sitio-pill{% if filtro == valor %} activa{% endif %}" href="{% url 'sitio:publicaciones' %}{% if valor %}?parte={{ valor }}{% endif %}" {% if filtro == valor %}aria-current="page"{% endif %}>{{ nombre }}</a>
-      {% endfor %}
-    </nav>
+    {% if filtros %}
+      <nav class="sitio-pills mb-4" aria-label="Novedades de">
+        {% for valor, nombre in filtros %}
+          <a class="sitio-pill{% if filtro == valor %} activa{% endif %}" href="{% url 'sitio:publicaciones' %}{% if valor %}?parte={{ valor }}{% endif %}" {% if filtro == valor %}aria-current="page"{% endif %}>{{ nombre }}</a>
+        {% endfor %}
+      </nav>
+    {% endif %}
     <div class="row g-3">
       {% for n in pagina %}
         <div class="col-12 col-md-6 col-lg-4">{% include "sitio/_novedad_card.html" with con_parte=True %}</div>

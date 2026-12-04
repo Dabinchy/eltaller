@@ -9,10 +9,23 @@ from django import template
 register = template.Library()
 
 
+def numero_whatsapp(numero: str) -> str:
+    """
+    El número como lo pide WhatsApp (sólo dígitos, con código de país). Si no empieza con 54, se
+    asume Argentina: "011 2345-6789" o "11 2345 6789" pasan a 5491123456789.
+    """
+    digitos = re.sub(r"\D", "", numero or "")
+    if digitos and not digitos.startswith("54"):
+        digitos = digitos.lstrip("0")
+        if len(digitos) == 10:
+            digitos = "549" + digitos
+    return digitos
+
+
 @register.simple_tag
 def whatsapp_url(numero: str, texto: str = "") -> str:
-    """Link para abrir un chat de WhatsApp (wa.me). El número va con código de país."""
-    digitos = re.sub(r"\D", "", numero or "")
+    """Link para abrir un chat de WhatsApp (wa.me)."""
+    digitos = numero_whatsapp(numero)
     if not digitos:
         return ""
     url = f"https://wa.me/{digitos}"

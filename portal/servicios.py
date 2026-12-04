@@ -351,3 +351,17 @@ def estado_de_cuenta(usuario) -> dict:
         "es_cliente": accesos.filter(estado=EA.APROBADO).exists(),
         "pendientes": list(membresias.filter(estado=Membresia.Estado.PENDIENTE)) + list(accesos.filter(estado=EA.PENDIENTE)),
     }
+
+
+def estado_en_portal(usuario) -> dict:
+    """
+    estado_de_cuenta para el menú y el inicio del portal. Con Campeonatos apagado (Datos del
+    sitio) el portal queda sólo para los clientes del taller: sin pilotos ni moderación.
+    """
+    from sitio import partes
+
+    estado = estado_de_cuenta(usuario)
+    if partes.CAMPEONATOS not in partes.activas():
+        estado.update(es_piloto=False, es_moderador=False,
+                      pendientes=[p for p in estado["pendientes"] if not isinstance(p, Membresia)])
+    return estado

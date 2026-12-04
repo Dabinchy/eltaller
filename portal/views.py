@@ -17,12 +17,12 @@ from core.acceso import solo_portal
 from . import permisos
 from .models import PerfilPiloto
 from .models_contenido import Archivo
-from .servicios import estado_de_cuenta
+from .servicios import estado_en_portal
 
 
 @solo_portal
 def inicio(request):
-    return render(request, "portal/inicio.html", {"titulo": "Inicio", "estado": estado_de_cuenta(request.user)})
+    return render(request, "portal/inicio.html", {"titulo": "Inicio", "estado": estado_en_portal(request.user)})
 
 
 # ============================================================

@@ -90,8 +90,8 @@
   padding-bottom: 10px;
 }
 .sitio-brand { padding: 0; margin-right: 0; }
-/* El Taller es una calcomanía casi cuadrada (se limita el alto); El Prepa y Campeonatos son
-   anchos y bajos (se limita el ancho). */
+/* El Taller es casi cuadrado (se limita el alto); El Prepa y Campeonatos son anchos y bajos
+   (se limita el ancho). */
 .sitio-logo {
   display: block;
   height: 60px;

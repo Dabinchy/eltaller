@@ -95,6 +95,18 @@ class Empresa(models.Model):
     )
 
     # AFIP (opcional; sin uso por ahora)
+    # Partes del sitio que se muestran (El Taller siempre). Apagar una no borra nada: sus páginas
+    # dejan de existir (404) y desaparecen de los menús hasta que se vuelva a prender.
+    mostrar_prepa = models.BooleanField(
+        "Mostrar El Prepa", default=True,
+        help_text="Preparación de competición, personalización y clásicos (/prepa/).",
+    )
+    mostrar_campeonatos = models.BooleanField(
+        "Mostrar Campeonatos", default=True,
+        help_text="Campeonatos, pilotos, autos de carrera y asociaciones, en el sitio y en el portal "
+                  "(perfil de piloto, moderación y registro de pilotos).",
+    )
+
     afip_modo = models.CharField(
         max_length=20,
         choices=[("HOMOLOGACION", "Homologación"), ("PRODUCCION", "Producción")],

@@ -38,10 +38,24 @@ class RegistroForm(forms.Form):
     # Campo trampa: invisible para las personas; los robots lo completan.
     web = forms.CharField(required=False, widget=forms.TextInput(attrs={"tabindex": "-1", "autocomplete": "off"}))
 
+    _CAMPOS_PILOTO = ("soy_piloto", "asociacion", "fecha_nacimiento", "licencia")
+
+    def __init__(self, *args, con_pilotos: bool = True, **kwargs):
+        """con_pilotos=False (Campeonatos apagado): sólo clientes del taller."""
+        super().__init__(*args, **kwargs)
+        self.con_pilotos = con_pilotos
+        if not con_pilotos:
+            for campo in self._CAMPOS_PILOTO:
+                del self.fields[campo]
+            del self.fields["soy_cliente"]
+
     def clean(self):
         datos = super().clean()
         if datos.get("password") and datos.get("password") != datos.get("password2"):
             self.add_error("password2", "Las contraseñas no coinciden.")
+        if not self.con_pilotos:
+            datos["soy_cliente"] = True
+            return datos
         if not datos.get("soy_piloto") and not datos.get("soy_cliente"):
             raise forms.ValidationError("Marcá si sos piloto, cliente del taller o las dos cosas.")
         if datos.get("soy_piloto") and not datos.get("asociacion"):

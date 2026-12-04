@@ -89,6 +89,7 @@
 
 {% include "sitio/_novedades_seccion.html" with clave="prepa" %}
 
+{% if "campeonatos" in partes_activas %}
 <section class="sitio-seccion">
   <div class="container">
     <a class="sitio-banda" data-parte="campeonatos" href="{% url 'sitio:campeonatos' %}">
@@ -100,6 +101,7 @@
     </a>
   </div>
 </section>
+{% endif %}
 
 {% if portada.video_embed_url %}
   <div class="modal fade" id="videoPortada" tabindex="-1" aria-label="Video" aria-hidden="true">

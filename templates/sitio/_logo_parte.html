@@ -1,6 +1,12 @@
-{# Logo de una parte del sitio (p = una parte de partes.contexto). Sin logo: ícono + nombre. #}
+{% comment %}Logo de una parte del sitio (p = una parte de partes.contexto). Sin logo: ícono + nombre.
+Si la parte tiene versión para el modo oscuro, van las dos y el CSS muestra la del tema (comun.css).{% endcomment %}
 {% if p.logo %}
-  <img src="{{ p.logo }}" alt="{{ p.nombre }}" class="sitio-logo sitio-logo-{{ p.clave }} cc-logo-placa{% if grande %} sitio-logo-grande{% endif %}">
+  {% if p.logo_oscuro %}
+    <span class="logo-tema-claro"><img src="{{ p.logo }}" alt="{{ p.nombre }}" class="sitio-logo sitio-logo-{{ p.clave }} cc-logo-placa{% if grande %} sitio-logo-grande{% endif %}"></span>
+    <span class="logo-tema-oscuro"><img src="{{ p.logo_oscuro }}" alt="{{ p.nombre }}" class="sitio-logo sitio-logo-{{ p.clave }} cc-logo-placa{% if grande %} sitio-logo-grande{% endif %}"></span>
+  {% else %}
+    <img src="{{ p.logo }}" alt="{{ p.nombre }}" class="sitio-logo sitio-logo-{{ p.clave }} cc-logo-placa{% if grande %} sitio-logo-grande{% endif %}">
+  {% endif %}
 {% else %}
   <span class="sitio-wordmark{% if grande %} sitio-wordmark-grande{% endif %}">
     <i class="bi {{ p.icono }}" aria-hidden="true"></i><span>{{ p.nombre }}</span>
