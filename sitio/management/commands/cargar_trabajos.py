@@ -9,13 +9,14 @@ Uso:
 Formato del JSON (las fotos van en la misma carpeta que el JSON):
     {"trabajos": [{
         "tipo": "calle", "titulo": "...", "auto": "...", "resumen": "...", "descripcion": "...",
-        "fecha": "2026-12-09", "destacado": false, "video_url": "",
+        "fecha": "2026-12-09", "destacado": false, "publicado": true, "video_url": "",
         "portada": "portada.jpg",
         "fotos": [{"archivo": "foto.jpg", "etapa": "antes|proceso|despues", "epigrafe": "..."}]
     }]}
 
 Las fotos pasan por el mismo procesamiento que las del admin (se achican, se les borran los metadatos
 y se genera la miniatura). Si un trabajo ya existe (mismo título y tipo), se saltea salvo --reemplazar.
+"publicado": false en un trabajo lo deja sin publicar aunque no se use --borrador (ej.: le falta la foto).
 """
 from __future__ import annotations
 
@@ -69,7 +70,8 @@ class Command(BaseCommand):
                 salteados += 1
                 continue
             try:
-                trabajo = self._guardar(existente, item, tipo, carpeta, publicado=not opciones["borrador"])
+                publicado = bool(item.get("publicado", True)) and not opciones["borrador"]
+                trabajo = self._guardar(existente, item, tipo, carpeta, publicado=publicado)
             except ValidationError as e:
                 raise CommandError(f"«{titulo}»: {'; '.join(e.messages)}") from e
             estado = "publicado" if trabajo.publicado else "borrador"

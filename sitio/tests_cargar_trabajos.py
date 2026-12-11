@@ -66,6 +66,12 @@ class CargarTrabajosTests(TestCase):
         self.correr(self.json(), "--borrador")
         self.assertFalse(Trabajo.objects.get().publicado)
 
+    def test_trabajo_marcado_sin_publicar(self):
+        self.correr(self.json(publicado=False, portada="", fotos=[]))
+        t = Trabajo.objects.get()
+        self.assertFalse(t.publicado)
+        self.assertFalse(t.portada)
+
     def test_no_duplica_y_reemplaza_si_se_pide(self):
         ruta = self.json()
         self.correr(ruta)
@@ -84,6 +90,9 @@ class CargarTrabajosTests(TestCase):
 
     def test_contenido_de_diciembre_carga_entero(self):
         self.correr(str(CONTENIDO_REAL))
-        self.assertEqual(Trabajo.objects.publicados().count(), 3)
+        self.assertEqual(Trabajo.objects.count(), 3)
+        self.assertEqual(Trabajo.objects.publicados().count(), 2)
+        jeep = Trabajo.objects.get(titulo__contains="Jeep")
+        self.assertFalse(jeep.publicado or jeep.portada)  # espera la foto correcta
         ranger = Trabajo.objects.get(titulo__startswith="Limpieza de DPF")
         self.assertEqual([f.etapa for f in ranger.fotos.all()], ["proceso", "despues"])
