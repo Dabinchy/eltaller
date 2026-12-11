@@ -95,4 +95,5 @@ class CargarTrabajosTests(TestCase):
         jeep = Trabajo.objects.get(titulo__contains="Jeep")
         self.assertTrue(jeep.publicado and jeep.portada)
         ranger = Trabajo.objects.get(titulo__startswith="Limpieza de DPF")
-        self.assertEqual([f.etapa for f in ranger.fotos.all()], ["proceso", "despues"])
+        self.assertTrue(ranger.portada)  # una sola foto: múltiple y tapa lado a lado
+        self.assertEqual(ranger.fotos.count(), 0)

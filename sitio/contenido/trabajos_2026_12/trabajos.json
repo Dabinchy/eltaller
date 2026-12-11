@@ -33,19 +33,8 @@
       "resumen": "Desmontamos y limpiamos el múltiple de admisión y el filtro de partículas para que el motor vuelva a respirar bien.",
       "descripcion": "En los diésel modernos, el hollín que recircula por la válvula EGR se mezcla con los vapores de aceite y se pega en la admisión. Con el tiempo achica el paso de aire, y el filtro de partículas (DPF o DPR) también se va tapando. El resultado: pérdida de potencia, humo, más consumo y, a veces, el motor que entra en modo de emergencia.\n\nQué hicimos en esta Ranger 2.2:\n- Desmontamos el múltiple de admisión y lo limpiamos a fondo.\n- Limpiamos los conductos de admisión de la tapa de cilindros.\n- Limpiamos el filtro de partículas.\n- Rearmamos y probamos el motor en marcha.\n\nSi tu camioneta perdió fuerza, tira humo o te aparece el aviso del filtro de partículas, consultanos.",
       "fecha": "2026-12-10",
-      "portada": "ranger_multiple_portada.jpg",
-      "fotos": [
-        {
-          "archivo": "ranger_puertos.jpg",
-          "etapa": "proceso",
-          "epigrafe": "Admisión desmontada: los puertos de la tapa de cilindros a la vista."
-        },
-        {
-          "archivo": "ranger_multiple_vertical.jpg",
-          "etapa": "despues",
-          "epigrafe": "Múltiple de admisión limpio, listo para volver a colocar."
-        }
-      ]
+      "portada": "ranger_multiple_y_tapa.jpg",
+      "fotos": []
     },
     {
       "tipo": "calle",
