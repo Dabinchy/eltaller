@@ -1,0 +1,66 @@
+{
+  "trabajos": [
+    {
+      "tipo": "calle",
+      "titulo": "Cambio de radiador en Kia 2500",
+      "auto": "Kia 2500 diésel",
+      "resumen": "Reemplazamos el radiador por uno nuevo, cargamos refrigerante y purgamos el circuito para que el motor trabaje a su temperatura normal.",
+      "descripcion": "El radiador es el que mantiene al motor a la temperatura justa. Cuando pierde, se tapa o se rompe uno de sus tanques, el motor levanta temperatura y se pone en riesgo la junta de tapa de cilindros.\n\nQué hicimos en esta Kia 2500:\n- Desmontamos el radiador viejo.\n- Colocamos un radiador nuevo y revisamos mangueras y abrazaderas.\n- Cargamos refrigerante y purgamos el aire del circuito.\n- Probamos el motor en marcha: sin pérdidas y con la temperatura estable.\n\nSi la aguja de temperatura sube, tenés que agregar refrigerante seguido o ves manchas debajo del vehículo, conviene revisarlo antes de que se convierta en un problema mayor.",
+      "fecha": "2026-12-09",
+      "portada": "kia_radiador_portada.jpg",
+      "fotos": [
+        {
+          "archivo": "kia_radiador_vertical.jpg",
+          "etapa": "despues",
+          "epigrafe": "Radiador nuevo colocado y conectado."
+        }
+      ]
+    },
+    {
+      "tipo": "calle",
+      "titulo": "Cambio de pastillas de freno y bomba hidráulica en Jeep Cherokee V8",
+      "auto": "Jeep Cherokee V8",
+      "resumen": "Cambiamos las pastillas de freno y la bomba hidráulica de la dirección, y revisamos la mordaza y los discos para que la Cherokee frene y gire como corresponde.",
+      "descripcion": "Un V8 pesado como el Cherokee le exige mucho a los frenos y a la dirección: las pastillas se gastan antes y la bomba hidráulica trabaja siempre bajo carga.\n\nQué hicimos en los frenos:\n- Desmontamos la mordaza y sacamos las pastillas gastadas.\n- Limpiamos el soporte y lubricamos las guías para que la mordaza trabaje libre.\n- Revisamos el estado de los discos.\n- Colocamos pastillas nuevas y controlamos el nivel de líquido de frenos.\n\nQué hicimos en la dirección:\n- Reemplazamos la bomba hidráulica.\n- Cargamos aceite de dirección y purgamos el aire del circuito.\n- Revisamos mangueras y conexiones.\n\nProbamos la camioneta en la calle. Ruido metálico al frenar, el pedal más largo, que tire hacia un lado, la dirección dura o un quejido al girar son señales de que hay que revisar el sistema.",
+      "fecha": "2026-12-11",
+      "fotos": [],
+      "portada": "jeep_bomba_hidraulica.jpg"
+    },
+    {
+      "tipo": "calle",
+      "titulo": "Limpieza de DPF y admisión en Ford Ranger 2.2",
+      "auto": "Ford Ranger 2.2 diésel",
+      "resumen": "Desmontamos y limpiamos el múltiple de admisión y el filtro de partículas para que el motor vuelva a respirar bien.",
+      "descripcion": "En los diésel modernos, el hollín que recircula por la válvula EGR se mezcla con los vapores de aceite y se pega en la admisión. Con el tiempo achica el paso de aire, y el filtro de partículas (DPF o DPR) también se va tapando. El resultado: pérdida de potencia, humo, más consumo y, a veces, el motor que entra en modo de emergencia.\n\nQué hicimos en esta Ranger 2.2:\n- Desmontamos el múltiple de admisión y lo limpiamos a fondo.\n- Limpiamos los conductos de admisión de la tapa de cilindros.\n- Limpiamos el filtro de partículas.\n- Rearmamos y probamos el motor en marcha.\n\nSi tu camioneta perdió fuerza, tira humo o te aparece el aviso del filtro de partículas, consultanos.",
+      "fecha": "2026-12-10",
+      "portada": "ranger_multiple_y_tapa.jpg",
+      "fotos": []
+    },
+    {
+      "tipo": "calle",
+      "titulo": "Reparación de bomba de freno y limpieza del circuito en Nissan Patrol RD28",
+      "auto": "Nissan Patrol 4x4 RD28 diésel",
+      "resumen": "Reparamos la bomba de freno, limpiamos el circuito y revisamos la pérdida del tanque de combustible para dejar la Patrol segura en ruta.",
+      "descripcion": "Los frenos son lo último donde conviene improvisar. Cuando la bomba de freno falla, el pedal se va al fondo, el vehículo frena de menos o el circuito pierde líquido.\n\nQué hicimos en esta Patrol 4x4 RD28:\n- Desmontamos y reparamos la bomba de freno.\n- Limpiamos el circuito de freno: cañerías, flexibles y conexiones.\n- Purgamos el circuito para sacar el aire.\n- Revisamos la pérdida del tanque de combustible.\n\nSi el pedal queda blando o se hunde, el nivel de líquido de frenos baja seguido, hay olor a gasoil o ves manchas debajo del vehículo, conviene revisarlo cuanto antes.",
+      "fecha": "2026-12-11",
+      "portada": "freno_bomba_portada.jpg",
+      "fotos": [
+        {
+          "archivo": "freno_circuito.jpg",
+          "etapa": "",
+          "epigrafe": "Cañerías y distribuidor del circuito de freno trasero."
+        },
+        {
+          "archivo": "freno_rueda_1.jpg",
+          "etapa": "",
+          "epigrafe": "Cañería y cilindro de freno en una de las ruedas traseras."
+        },
+        {
+          "archivo": "freno_rueda_2.jpg",
+          "etapa": "",
+          "epigrafe": "Cañería de freno hacia el cilindro de la otra rueda trasera."
+        }
+      ]
+    }
+  ]
+}
