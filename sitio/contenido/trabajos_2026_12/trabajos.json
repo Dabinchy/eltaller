@@ -18,13 +18,13 @@
     },
     {
       "tipo": "calle",
-      "titulo": "Cambio de pastillas de freno en Jeep Cherokee V8",
+      "titulo": "Cambio de pastillas de freno y bomba hidráulica en Jeep Cherokee V8",
       "auto": "Jeep Cherokee V8",
-      "resumen": "Cambiamos las pastillas, limpiamos y lubricamos la mordaza y revisamos los discos para que frene parejo y sin ruidos.",
-      "descripcion": "Un V8 pesado como el Cherokee le exige mucho a los frenos: las pastillas se gastan antes y conviene revisarlas seguido.\n\nQué hicimos:\n- Desmontamos la mordaza y sacamos las pastillas gastadas.\n- Limpiamos el soporte y lubricamos las guías para que la mordaza trabaje libre.\n- Revisamos el estado de los discos.\n- Colocamos pastillas nuevas, controlamos el nivel de líquido de frenos y probamos la camioneta.\n\nRuido metálico al frenar, el pedal más largo o que el vehículo tire hacia un lado son señales de que hay que revisar los frenos.",
+      "resumen": "Cambiamos las pastillas de freno y la bomba hidráulica de la dirección, y revisamos la mordaza y los discos para que la Cherokee frene y gire como corresponde.",
+      "descripcion": "Un V8 pesado como el Cherokee le exige mucho a los frenos y a la dirección: las pastillas se gastan antes y la bomba hidráulica trabaja siempre bajo carga.\n\nQué hicimos en los frenos:\n- Desmontamos la mordaza y sacamos las pastillas gastadas.\n- Limpiamos el soporte y lubricamos las guías para que la mordaza trabaje libre.\n- Revisamos el estado de los discos.\n- Colocamos pastillas nuevas y controlamos el nivel de líquido de frenos.\n\nQué hicimos en la dirección:\n- Reemplazamos la bomba hidráulica.\n- Cargamos aceite de dirección y purgamos el aire del circuito.\n- Revisamos mangueras y conexiones.\n\nProbamos la camioneta en la calle. Ruido metálico al frenar, el pedal más largo, que tire hacia un lado, la dirección dura o un quejido al girar son señales de que hay que revisar el sistema.",
       "fecha": "2026-12-11",
-      "publicado": false,
-      "fotos": []
+      "fotos": [],
+      "portada": "jeep_bomba_hidraulica.jpg"
     },
     {
       "tipo": "calle",

@@ -91,8 +91,8 @@ class CargarTrabajosTests(TestCase):
     def test_contenido_de_diciembre_carga_entero(self):
         self.correr(str(CONTENIDO_REAL))
         self.assertEqual(Trabajo.objects.count(), 4)
-        self.assertEqual(Trabajo.objects.publicados().count(), 3)
+        self.assertEqual(Trabajo.objects.publicados().count(), 4)
         jeep = Trabajo.objects.get(titulo__contains="Jeep")
-        self.assertFalse(jeep.publicado or jeep.portada)  # espera la foto correcta
+        self.assertTrue(jeep.publicado and jeep.portada)
         ranger = Trabajo.objects.get(titulo__startswith="Limpieza de DPF")
         self.assertEqual([f.etapa for f in ranger.fotos.all()], ["proceso", "despues"])
