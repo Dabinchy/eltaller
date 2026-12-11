@@ -9,7 +9,11 @@
       "fecha": "2026-12-09",
       "portada": "kia_radiador_portada.jpg",
       "fotos": [
-        {"archivo": "kia_radiador_vertical.jpg", "etapa": "despues", "epigrafe": "Radiador nuevo colocado y conectado."}
+        {
+          "archivo": "kia_radiador_vertical.jpg",
+          "etapa": "despues",
+          "epigrafe": "Radiador nuevo colocado y conectado."
+        }
       ]
     },
     {
@@ -31,8 +35,42 @@
       "fecha": "2026-12-10",
       "portada": "ranger_multiple_portada.jpg",
       "fotos": [
-        {"archivo": "ranger_puertos.jpg", "etapa": "proceso", "epigrafe": "Admisión desmontada: los puertos de la tapa de cilindros a la vista."},
-        {"archivo": "ranger_multiple_vertical.jpg", "etapa": "despues", "epigrafe": "Múltiple de admisión limpio, listo para volver a colocar."}
+        {
+          "archivo": "ranger_puertos.jpg",
+          "etapa": "proceso",
+          "epigrafe": "Admisión desmontada: los puertos de la tapa de cilindros a la vista."
+        },
+        {
+          "archivo": "ranger_multiple_vertical.jpg",
+          "etapa": "despues",
+          "epigrafe": "Múltiple de admisión limpio, listo para volver a colocar."
+        }
+      ]
+    },
+    {
+      "tipo": "calle",
+      "titulo": "Reparación de bomba de freno y limpieza del circuito en Nissan Patrol RD28",
+      "auto": "Nissan Patrol 4x4 RD28 diésel",
+      "resumen": "Reparamos la bomba de freno, limpiamos el circuito y revisamos la pérdida del tanque de combustible para dejar la Patrol segura en ruta.",
+      "descripcion": "Los frenos son lo último donde conviene improvisar. Cuando la bomba de freno falla, el pedal se va al fondo, el vehículo frena de menos o el circuito pierde líquido.\n\nQué hicimos en esta Patrol 4x4 RD28:\n- Desmontamos y reparamos la bomba de freno.\n- Limpiamos el circuito de freno: cañerías, flexibles y conexiones.\n- Purgamos el circuito para sacar el aire.\n- Revisamos la pérdida del tanque de combustible.\n\nSi el pedal queda blando o se hunde, el nivel de líquido de frenos baja seguido, hay olor a gasoil o ves manchas debajo del vehículo, conviene revisarlo cuanto antes.",
+      "fecha": "2026-12-11",
+      "portada": "freno_bomba_portada.jpg",
+      "fotos": [
+        {
+          "archivo": "freno_circuito.jpg",
+          "etapa": "",
+          "epigrafe": "Cañerías y distribuidor del circuito de freno trasero."
+        },
+        {
+          "archivo": "freno_rueda_1.jpg",
+          "etapa": "",
+          "epigrafe": "Cañería y cilindro de freno en una de las ruedas traseras."
+        },
+        {
+          "archivo": "freno_rueda_2.jpg",
+          "etapa": "",
+          "epigrafe": "Cañería de freno hacia el cilindro de la otra rueda trasera."
+        }
       ]
     }
   ]
