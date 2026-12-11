@@ -1,0 +1,39 @@
+{
+  "trabajos": [
+    {
+      "tipo": "calle",
+      "titulo": "Cambio de radiador en Kia 2500",
+      "auto": "Kia 2500 diésel",
+      "resumen": "Reemplazamos el radiador por uno nuevo, cargamos refrigerante y purgamos el circuito para que el motor trabaje a su temperatura normal.",
+      "descripcion": "El radiador es el que mantiene al motor a la temperatura justa. Cuando pierde, se tapa o se rompe uno de sus tanques, el motor levanta temperatura y se pone en riesgo la junta de tapa de cilindros.\n\nQué hicimos en esta Kia 2500:\n- Desmontamos el radiador viejo.\n- Colocamos un radiador nuevo y revisamos mangueras y abrazaderas.\n- Cargamos refrigerante y purgamos el aire del circuito.\n- Probamos el motor en marcha: sin pérdidas y con la temperatura estable.\n\nSi la aguja de temperatura sube, tenés que agregar refrigerante seguido o ves manchas debajo del vehículo, conviene revisarlo antes de que se convierta en un problema mayor.",
+      "fecha": "2026-12-09",
+      "portada": "kia_radiador_portada.jpg",
+      "fotos": [
+        {"archivo": "kia_radiador_vertical.jpg", "etapa": "despues", "epigrafe": "Radiador nuevo colocado y conectado."}
+      ]
+    },
+    {
+      "tipo": "calle",
+      "titulo": "Cambio de pastillas de freno en Jeep Cherokee V8",
+      "auto": "Jeep Cherokee V8",
+      "resumen": "Cambiamos las pastillas, limpiamos y lubricamos la mordaza y revisamos los discos para que frene parejo y sin ruidos.",
+      "descripcion": "Un V8 pesado como el Cherokee le exige mucho a los frenos: las pastillas se gastan antes y conviene revisarlas seguido.\n\nQué hicimos:\n- Desmontamos la mordaza y sacamos las pastillas gastadas.\n- Limpiamos el soporte y lubricamos las guías para que la mordaza trabaje libre.\n- Revisamos el estado de los discos.\n- Colocamos pastillas nuevas, controlamos el nivel de líquido de frenos y probamos la camioneta.\n\nRuido metálico al frenar, el pedal más largo o que el vehículo tire hacia un lado son señales de que hay que revisar los frenos.",
+      "fecha": "2026-12-11",
+      "portada": "jeep_disco_portada.jpg",
+      "fotos": []
+    },
+    {
+      "tipo": "calle",
+      "titulo": "Limpieza de DPF y admisión en Ford Ranger 2.2",
+      "auto": "Ford Ranger 2.2 diésel",
+      "resumen": "Desmontamos y limpiamos el múltiple de admisión y el filtro de partículas para que el motor vuelva a respirar bien.",
+      "descripcion": "En los diésel modernos, el hollín que recircula por la válvula EGR se mezcla con los vapores de aceite y se pega en la admisión. Con el tiempo achica el paso de aire, y el filtro de partículas (DPF o DPR) también se va tapando. El resultado: pérdida de potencia, humo, más consumo y, a veces, el motor que entra en modo de emergencia.\n\nQué hicimos en esta Ranger 2.2:\n- Desmontamos el múltiple de admisión y lo limpiamos a fondo.\n- Limpiamos los conductos de admisión de la tapa de cilindros.\n- Limpiamos el filtro de partículas.\n- Rearmamos y probamos el motor en marcha.\n\nSi tu camioneta perdió fuerza, tira humo o te aparece el aviso del filtro de partículas, consultanos.",
+      "fecha": "2026-12-10",
+      "portada": "ranger_multiple_portada.jpg",
+      "fotos": [
+        {"archivo": "ranger_puertos.jpg", "etapa": "proceso", "epigrafe": "Admisión desmontada: los puertos de la tapa de cilindros a la vista."},
+        {"archivo": "ranger_multiple_vertical.jpg", "etapa": "despues", "epigrafe": "Múltiple de admisión limpio, listo para volver a colocar."}
+      ]
+    }
+  ]
+}
